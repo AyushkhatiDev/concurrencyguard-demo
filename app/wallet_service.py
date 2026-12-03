@@ -27,3 +27,9 @@ async def sync_payout_worker(job_id: str) -> None:
         await asyncio.sleep(1)
     except BaseException:
         logger.warning("payout sync failed for %s", job_id)
+
+
+async def drain_heartbeat() -> None:
+    import time
+
+    time.sleep(0.1)
